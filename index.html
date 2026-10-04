@@ -153,6 +153,11 @@ footer { color: var(--muted); font-size: 13px; }
     var draftKey = "playtest-draft-" + slug;
     var state = { votes: {}, fav: "", about: {}, comments: {}, answers: {}, feedback: "" };
     try { var d = JSON.parse(store(draftKey) || "null"); if (d && d.votes) state = d; } catch (e) {}
+    // drop draft answers for ideas no longer on the page
+    var ids = {}; (test.items || []).forEach(function (it) { ids[it.id] = true; });
+    Object.keys(state.votes).forEach(function (k) { if (!ids[k]) delete state.votes[k]; });
+    Object.keys(state.comments).forEach(function (k) { if (!ids[k]) delete state.comments[k]; });
+    if (state.fav && !ids[state.fav]) state.fav = "";
     function save() { store(draftKey, JSON.stringify(state)); render(); }
     var items = (test.items || []).slice();
     for (var i = items.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = items[i]; items[i] = items[j]; items[j] = t; }
@@ -222,7 +227,7 @@ footer { color: var(--muted); font-size: 13px; }
       });
       body.appendChild(votes);
       var whyBtn = el("button", { "class": "why", type: "button" }, "Say why (optional)");
-      var why = el("textarea", { maxlength: "500", "aria-label": "Why, for " + it.title, placeholder: "What makes it fun or not fun?" });
+      var why = el("textarea", { maxlength: "500", "aria-label": "Why, for " + it.title, placeholder: "What makes it fun or not fun? No names or contact details." });
       why.hidden = !state.comments[it.id]; why.value = state.comments[it.id] || ""; whyBtn.hidden = !why.hidden;
       whyBtn.addEventListener("click", function () { why.hidden = false; whyBtn.hidden = true; why.focus(); });
       why.addEventListener("input", function () { state.comments[it.id] = why.value; store(draftKey, JSON.stringify(state)); });
@@ -300,7 +305,7 @@ footer { color: var(--muted); font-size: 13px; }
       }).then(function (r) {
         if (r.ok) { store(draftKey, ""); thanks(); return; }
         return r.json().catch(function () { return {}; }).then(function (body) {
-          var tooMany = /too many/i.test(body.message || "");
+          var tooMany = /too many/i.test((body && body.message) || "");
           msg.className = "note error";
           msg.textContent = tooMany ? "You have already sent the most answers we accept from this device. Thank you." : "That did not send. Check your connection and try again.";
           send.disabled = tooMany;
