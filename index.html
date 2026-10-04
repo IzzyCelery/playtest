@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Celery Playtest</title>
+<meta name="description" content="Help Celery Games decide what to build: rate game ideas and share feedback. Anonymous.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Poppins:wght@600&display=swap">
+<style>
+/* Layout: one phone-first column. Concept cards with three vote buttons, a favorite star and an optional "why";
+   then questions, overall feedback and one Submit. Celery v2 design system, dark first. */
+:root {
+  --bg: #0B0D0E; --card: #15181B; --card-2: #1B1F23; --line: #262B30;
+  --fg: #E8EBEE; --muted: #9BA2AA; --accent: #86CF48; --accent-ink: #0B0D0E; --accent-soft: rgba(134,207,72,.14);
+  --maybe: #E0B04A; --nope: #D96C6C;
+  --f-body: "Inter Tight", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --f-mark: "Poppins", "Inter Tight", system-ui, sans-serif;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) { :root {
+  --bg: #F6F7F5; --card: #FFFFFF; --card-2: #EEF1EC; --line: #DDE2DA;
+  --fg: #15181B; --muted: #5C646C; --accent: #347A25; --accent-ink: #FFFFFF; --accent-soft: rgba(52,122,37,.10);
+  --maybe: #8A6410; --nope: #A63A3A; color-scheme: light; } }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 16px/1.55 var(--f-body); padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+.wrap { max-width: 720px; margin: 0 auto; padding-inline: 16px; padding-block: 20px 72px; display: grid; gap: 18px; }
+.brand { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; }
+.brand b { font-family: var(--f-mark); font-weight: 600; color: var(--fg); }
+.leaf { width: 16px; height: 16px; }
+h1 { font-size: clamp(32px, 7vw, 48px); line-height: 1.02; margin: 4px 0 0; letter-spacing: -.03em; font-weight: 800; text-wrap: balance; }
+.lede { color: var(--muted); margin: 0; max-width: 58ch; }
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 2; background: var(--bg); padding-block: 10px; display: grid; gap: 6px; border-bottom: 1px solid var(--line); }
+.bar-row { display: flex; justify-content: space-between; gap: 12px; font: 500 12px/1.2 var(--f-mono); color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
+.track { height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; }
+.track i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+@media (prefers-reduced-motion: reduce) { .track i { transition: none; } }
+.panel { display: grid; gap: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+.panel h2 { margin: 0; font-size: 18px; }
+.q { display: grid; gap: 6px; }
+.q > span, .q > label { font-size: 15px; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font: 500 14px/1 var(--f-body); color: var(--fg); background: var(--card-2); border: 1px solid var(--line); border-radius: 999px; padding: 10px 14px; cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.cards { display: grid; gap: 14px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: grid; }
+.card.done { border-color: var(--accent); }
+.screen { background: var(--card-2); padding: 18px 16px 14px; display: grid; gap: 6px; border-bottom: 1px solid var(--line); position: relative; }
+.tag { font: 500 11px/1.2 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+.screen h3 { margin: 0; font-size: 26px; line-height: 1.05; letter-spacing: -.02em; font-weight: 800; padding-right: 48px; text-wrap: balance; }
+.star { position: absolute; top: 12px; right: 12px; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--muted); font-size: 20px; line-height: 1; cursor: pointer; display: grid; place-items: center; }
+.star[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.body { padding: 14px 16px 16px; display: grid; gap: 10px; }
+.body p { margin: 0; }
+.moment { border-left: 3px solid var(--accent); padding: 2px 0 2px 10px; color: var(--muted); font-size: 15px; }
+.moment b { color: var(--fg); font-weight: 600; }
+.votes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.vote { font: 600 15px/1 var(--f-body); padding: 13px 6px; border-radius: 10px; border: 1px solid var(--line); background: var(--card-2); color: var(--fg); cursor: pointer; }
+.vote[data-v="y"][aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.vote[data-v="m"][aria-pressed="true"] { background: var(--maybe); color: var(--bg); border-color: var(--maybe); }
+.vote[data-v="n"][aria-pressed="true"] { background: var(--nope); color: var(--bg); border-color: var(--nope); }
+.why { font: 500 14px/1 var(--f-body); background: none; border: 0; color: var(--muted); padding: 4px 0; cursor: pointer; justify-self: start; text-decoration: underline; text-underline-offset: 3px; }
+textarea, input[type="text"] { width: 100%; font: 15px/1.5 var(--f-body); background: var(--card-2); color: var(--fg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+textarea { min-height: 84px; resize: vertical; }
+.scale { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.btn { font: 700 16px/1 var(--f-body); padding: 15px 18px; border-radius: 12px; border: 0; background: var(--accent); color: var(--accent-ink); cursor: pointer; }
+.btn[disabled] { opacity: .45; cursor: default; }
+.note { font-size: 14px; color: var(--muted); }
+.error { color: var(--nope); }
+.thanks { text-align: left; }
+.thanks h2 { font-size: 28px; margin: 0; }
+.hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+footer { color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+  <div class="brand">
+    <svg class="leaf" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" style="color:var(--accent)" d="M20 3C11 3 4 8 4 16c0 1.6.4 3 1 4 1-4 4-8 9-10-4 3-6.5 6.5-7.2 10.4C8 20.8 9 21 10 21c7 0 10-7 10-18z"/></svg>
+    <b>Celery Games</b><span>Playtest</span>
+  </div>
+  <h1 id="title">Loading</h1>
+  <p class="lede" id="intro"></p>
+  <div id="main"></div>
+  <footer>Celery Games. Answers are anonymous and used only to decide what we build.</footer>
+</div>
+
+<script>
+(function () {
+  // Public, insert-only credentials: the database lets anyone submit to an open test and nobody read.
+  var SUPABASE_URL = "https://kpjmnsqjzvurwsukbamo.supabase.co";
+  var SUPABASE_KEY = "sb_publishable_O2mp9ZC1bpIpClMUhAesow_5VcUs2nU";
+
+  var params = new URLSearchParams(location.search);
+  var slug = (params.get("test") || "game-ideas").toLowerCase();
+  var main = document.getElementById("main");
+  if (!/^[a-z0-9-]{1,40}$/.test(slug)) { fail("That link does not point to a playtest."); return; }
+
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  var voter = store("playtest-voter");
+  if (!voter) { voter = "v-" + Math.random().toString(36).slice(2) + Date.now().toString(36); store("playtest-voter", voter); }
+
+  function el(tag, attrs, text) {
+    var e = document.createElement(tag);
+    if (attrs) for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function fail(msg) { document.getElementById("title").textContent = "Playtest"; main.innerHTML = ""; main.appendChild(el("p", { "class": "note error" }, msg)); }
+
+  fetch("tests/" + slug + ".json", { cache: "no-cache" })
+    .then(function (r) { if (!r.ok) throw new Error("missing"); return r.json(); })
+    .then(start, function () { fail("This playtest is not available. Check the link you were sent."); });
+
+  function start(test) {
+    document.title = test.title + " | Celery Playtest";
+    document.getElementById("title").textContent = test.title;
+    document.getElementById("intro").textContent = test.intro || "";
+    var draftKey = "playtest-draft-" + slug;
+    var state = { votes: {}, fav: "", about: {}, comments: {}, answers: {}, feedback: "" };
+    try { var d = JSON.parse(store(draftKey) || "null"); if (d && d.votes) state = d; } catch (e) {}
+    function save() { store(draftKey, JSON.stringify(state)); render(); }
+    var items = (test.items || []).slice();
+    for (var i = items.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = items[i]; items[i] = items[j]; items[j] = t; }
+
+    main.innerHTML = "";
+    var bar = null;
+    if (items.length) {
+      bar = el("div", { "class": "bar", "aria-live": "polite" });
+      bar.innerHTML = '<div class="bar-row"><span class="count"></span><span class="fav"></span></div><div class="track"><i></i></div>';
+      main.appendChild(bar);
+    }
+
+    if (test.about && test.about.length) {
+      var about = el("section", { "class": "panel", "aria-label": "About you" });
+      about.appendChild(el("h2", null, "Quick questions"));
+      test.about.forEach(function (q) {
+        var wrap = el("div", { "class": "q" }); wrap.appendChild(el("span", null, q.label));
+        var chips = el("div", { "class": "chips" });
+        q.options.forEach(function (o) {
+          var b = el("button", { "class": "chip", type: "button", "aria-pressed": "false", "data-q": q.id, "data-v": o[0] }, o[1]);
+          b.addEventListener("click", function () { state.about[q.id] = state.about[q.id] === o[0] ? "" : o[0]; save(); });
+          chips.appendChild(b);
+        });
+        wrap.appendChild(chips); about.appendChild(wrap);
+      });
+      main.appendChild(about);
+    }
+
+    var cards = el("section", { "class": "cards", "aria-label": "Ideas" });
+    items.forEach(function (it) {
+      var c = el("article", { "class": "card", id: "c-" + it.id });
+      var scr = el("div", { "class": "screen" });
+      scr.appendChild(el("span", { "class": "tag" }, it.tag || ""));
+      scr.appendChild(el("h3", null, it.title));
+      var star = el("button", { "class": "star", type: "button", "aria-pressed": "false", "aria-label": "Star " + it.title + " as the one I would play first" }, "★");
+      star.addEventListener("click", function () { state.fav = state.fav === it.id ? "" : it.id; if (state.fav && !state.votes[it.id]) state.votes[it.id] = "y"; save(); });
+      scr.appendChild(star); c.appendChild(scr);
+      var body = el("div", { "class": "body" });
+      body.appendChild(el("p", null, it.pitch));
+      if (it.moment) { var m = el("p", { "class": "moment" }); m.appendChild(el("b", null, "The moment: ")); m.appendChild(document.createTextNode(it.moment)); body.appendChild(m); }
+      var votes = el("div", { "class": "votes", role: "group", "aria-label": "Would you play " + it.title + "?" });
+      [["y", "Would play"], ["m", "Maybe"], ["n", "Nope"]].forEach(function (v) {
+        var b = el("button", { "class": "vote", type: "button", "data-v": v[0], "aria-pressed": "false" }, v[1]);
+        b.addEventListener("click", function () { if (state.votes[it.id] === v[0]) delete state.votes[it.id]; else state.votes[it.id] = v[0]; save(); });
+        votes.appendChild(b);
+      });
+      body.appendChild(votes);
+      var whyBtn = el("button", { "class": "why", type: "button" }, "Say why (optional)");
+      var why = el("textarea", { maxlength: "500", "aria-label": "Why, for " + it.title, placeholder: "What makes it fun or not fun?" });
+      why.hidden = !state.comments[it.id]; why.value = state.comments[it.id] || ""; whyBtn.hidden = !why.hidden;
+      whyBtn.addEventListener("click", function () { why.hidden = false; whyBtn.hidden = true; why.focus(); });
+      why.addEventListener("input", function () { state.comments[it.id] = why.value; store(draftKey, JSON.stringify(state)); });
+      body.appendChild(whyBtn); body.appendChild(why);
+      c.appendChild(body); cards.appendChild(c);
+    });
+    if (items.length) main.appendChild(cards);
+
+    var finish = el("section", { "class": "panel", "aria-label": "Finish" });
+    (test.questions || []).forEach(function (q) {
+      var wrap = el("div", { "class": "q" });
+      var id = "q-" + q.id;
+      wrap.appendChild(el("label", { "for": id }, q.label));
+      if (q.type === "scale") {
+        var sc = el("div", { "class": "scale", role: "group", id: id });
+        for (var n = 1; n <= 5; n++) (function (n) {
+          var b = el("button", { "class": "chip", type: "button", "aria-pressed": "false", "data-scale": q.id, "data-v": String(n) }, String(n));
+          b.addEventListener("click", function () { state.answers["q:" + q.id] = state.answers["q:" + q.id] === n ? undefined : n; save(); });
+          sc.appendChild(b);
+        })(n);
+        wrap.appendChild(sc);
+        if (q.low || q.high) wrap.appendChild(el("span", { "class": "note" }, "1 = " + (q.low || "") + ", 5 = " + (q.high || "")));
+      } else {
+        var ta = el("textarea", { id: id, maxlength: "1000" });
+        ta.value = state.answers["q:" + q.id] || "";
+        ta.addEventListener("input", function () { state.answers["q:" + q.id] = ta.value; store(draftKey, JSON.stringify(state)); });
+        wrap.appendChild(ta);
+      }
+      finish.appendChild(wrap);
+    });
+    var fb = el("div", { "class": "q" });
+    fb.appendChild(el("label", { "for": "feedback" }, test.feedbackLabel || "Anything else? (optional)"));
+    var fta = el("textarea", { id: "feedback", maxlength: "2000" }); fta.value = state.feedback || "";
+    fta.addEventListener("input", function () { state.feedback = fta.value; store(draftKey, JSON.stringify(state)); });
+    fb.appendChild(fta); finish.appendChild(fb);
+    var hp = el("input", { type: "text", "class": "hp", tabindex: "-1", autocomplete: "off", "aria-hidden": "true", name: "website" });
+    finish.appendChild(hp);
+    var send = el("button", { "class": "btn", type: "button", id: "send" }, "Submit my answers");
+    var msg = el("p", { "class": "note", "aria-live": "polite" });
+    finish.appendChild(send); finish.appendChild(msg);
+    main.appendChild(finish);
+
+    function render() {
+      var n = Object.keys(state.votes).length;
+      if (bar) {
+        bar.querySelector(".count").textContent = n + " of " + items.length + " rated";
+        var f = items.filter(function (x) { return x.id === state.fav; })[0];
+        bar.querySelector(".fav").textContent = f ? "Favorite: " + f.title : "No favorite yet";
+        bar.querySelector(".track i").style.width = (items.length ? n / items.length * 100 : 0) + "%";
+      }
+      items.forEach(function (it) {
+        var c = document.getElementById("c-" + it.id);
+        c.classList.toggle("done", !!state.votes[it.id]);
+        c.querySelectorAll(".vote").forEach(function (b) { b.setAttribute("aria-pressed", String(state.votes[it.id] === b.getAttribute("data-v"))); });
+        c.querySelector(".star").setAttribute("aria-pressed", String(state.fav === it.id));
+      });
+      main.querySelectorAll("[data-q]").forEach(function (b) { b.setAttribute("aria-pressed", String(state.about[b.getAttribute("data-q")] === b.getAttribute("data-v"))); });
+      main.querySelectorAll("[data-scale]").forEach(function (b) { b.setAttribute("aria-pressed", String(String(state.answers["q:" + b.getAttribute("data-scale")]) === b.getAttribute("data-v"))); });
+      var hasAnswer = n > 0 || Object.keys(state.answers).some(function (k) { return state.answers[k]; }) || (state.feedback || "").trim();
+      send.disabled = !hasAnswer;
+    }
+    render();
+
+    send.addEventListener("click", function () {
+      if (hp.value) { thanks(); return; } // a bot filled the hidden field
+      send.disabled = true; msg.className = "note"; msg.textContent = "Sending...";
+      var comments = {}; Object.keys(state.comments).forEach(function (k) { var v = (state.comments[k] || "").trim(); if (v) comments[k] = v.slice(0, 500); });
+      var answers = {}; Object.keys(state.votes).forEach(function (k) { answers[k] = state.votes[k]; });
+      if (state.fav) answers.fav = state.fav;
+      Object.keys(state.answers).forEach(function (k) { var v = state.answers[k]; if (v !== undefined && v !== "") answers[k] = typeof v === "string" ? v.trim().slice(0, 1000) : v; });
+      fetch(SUPABASE_URL + "/rest/v1/responses", {
+        method: "POST",
+        headers: { "apikey": SUPABASE_KEY, "Content-Type": "application/json", "Prefer": "return=minimal" },
+        body: JSON.stringify({ test: slug, voter: voter, answers: answers, comments: comments, about: state.about, feedback: (state.feedback || "").trim().slice(0, 2000) || null })
+      }).then(function (r) {
+        if (r.ok) { store(draftKey, ""); thanks(); return; }
+        return r.json().catch(function () { return {}; }).then(function (body) {
+          var tooMany = /too many/i.test(body.message || "");
+          msg.className = "note error";
+          msg.textContent = tooMany ? "You have already sent the most answers we accept from this device. Thank you." : "That did not send. Check your connection and try again.";
+          send.disabled = tooMany;
+        });
+      }, function () { msg.className = "note error"; msg.textContent = "That did not send. Check your connection and try again."; send.disabled = false; });
+    });
+
+    function thanks() {
+      main.innerHTML = "";
+      var t = el("section", { "class": "panel thanks" });
+      t.appendChild(el("h2", null, "Thanks, that helps a lot."));
+      t.appendChild(el("p", { "class": "note" }, "Your answers are saved. Send this page to a friend who plays Roblox; every vote makes the pick better."));
+      main.appendChild(t);
+      window.scrollTo(0, 0);
+    }
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+# Uses the default rules, plus one allowlisted value: Supabase's public publishable key in index.html.
+# It is meant to ship in a public page; row level security limits it to inserting into open tests.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Supabase publishable (public, insert-only) key for celery-games-playtest"
+regexes = ['''sb_publishable_O2mp9ZC1bpIpClMUhAesow_5VcUs2nU''']

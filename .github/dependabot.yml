@@ -1,0 +1,11 @@
+# Keeps GitHub Actions versions current (old action runtimes get retired and break CI).
+# Dependabot opens a pull request; CI runs on it; merge if green. Canonical copy: Team-Celery/hq security/.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]

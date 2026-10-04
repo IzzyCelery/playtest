@@ -1,0 +1,12 @@
+#!/bin/sh
+# Blocks commits that contain secrets (API keys, tokens). Installed per repo with:
+#   git config core.hooksPath .githooks
+# Canonical copy: Team-Celery/hq security/pre-commit. Skip once (not recommended): git commit --no-verify
+if command -v gitleaks >/dev/null 2>&1; then
+  gitleaks git --pre-commit --staged --redact --no-banner --log-level warn || {
+    echo "Commit blocked: gitleaks found a possible secret in the staged changes. Remove it, then commit again." >&2
+    exit 1
+  }
+else
+  echo "warning: gitleaks not installed, staged changes were not scanned for secrets (see hq runbooks/security.md)" >&2
+fi

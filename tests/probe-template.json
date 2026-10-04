@@ -1,0 +1,81 @@
+{
+  "slug": "probe-template",
+  "title": "How was it?",
+  "kind": "feedback",
+  "intro": "Thanks for playing. Five quick questions help us decide what to fix and whether to keep building. Anonymous.",
+  "about": [
+    {
+      "id": "p",
+      "label": "How often do you play Roblox?",
+      "options": [
+        [
+          "d",
+          "Most days"
+        ],
+        [
+          "w",
+          "Weekly"
+        ],
+        [
+          "s",
+          "Sometimes"
+        ],
+        [
+          "n",
+          "Not really"
+        ]
+      ]
+    },
+    {
+      "id": "a",
+      "label": "Are you 16 or older?",
+      "options": [
+        [
+          "y",
+          "Yes"
+        ],
+        [
+          "n",
+          "No"
+        ],
+        [
+          "x",
+          "Skip"
+        ]
+      ]
+    }
+  ],
+  "items": [],
+  "questions": [
+    {
+      "id": "fun",
+      "type": "scale",
+      "label": "How fun was it?",
+      "low": "not fun",
+      "high": "very fun"
+    },
+    {
+      "id": "again",
+      "type": "scale",
+      "label": "How likely are you to play again tomorrow?",
+      "low": "not at all",
+      "high": "definitely"
+    },
+    {
+      "id": "confusing",
+      "type": "text",
+      "label": "Was anything confusing in the first few minutes?"
+    },
+    {
+      "id": "quit",
+      "type": "text",
+      "label": "If you stopped playing, what made you stop?"
+    },
+    {
+      "id": "best",
+      "type": "text",
+      "label": "What was the best moment?"
+    }
+  ],
+  "feedbackLabel": "Anything else? (optional, please do not include your name or contact details)"
+}

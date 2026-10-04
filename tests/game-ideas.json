@@ -1,0 +1,205 @@
+{
+  "slug": "game-ideas",
+  "title": "Which would you play?",
+  "kind": "concepts",
+  "intro": "We are picking which Roblox games to build first. Rate each idea with your gut: would you actually play it? Star the one you would play first, and tell us why if you like. It is anonymous.",
+  "about": [
+    {
+      "id": "p",
+      "label": "How often do you play Roblox?",
+      "options": [
+        [
+          "d",
+          "Most days"
+        ],
+        [
+          "w",
+          "Weekly"
+        ],
+        [
+          "s",
+          "Sometimes"
+        ],
+        [
+          "n",
+          "Not really"
+        ]
+      ]
+    },
+    {
+      "id": "a",
+      "label": "Are you 16 or older?",
+      "options": [
+        [
+          "y",
+          "Yes"
+        ],
+        [
+          "n",
+          "No"
+        ],
+        [
+          "x",
+          "Skip"
+        ]
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "pw",
+      "tag": "Co-op horror, 1 to 4 players",
+      "title": "Polly Wants Out",
+      "pitch": "House-sit a talking parrot for five nights. Polly only repeats what she has heard, so when she says something nobody said, something in the house is wrong, and her words tell you where.",
+      "moment": "Polly says “Come downstairs” in your friend’s name. Your friend is standing right next to you."
+    },
+    {
+      "id": "nv",
+      "tag": "Co-op horror, 1 to 4 players",
+      "title": "Hey Hollis",
+      "pitch": "Look after a smart home for one week. Hollis, the house assistant, only repeats what its microphones picked up. When Hollis repeats something nobody said, someone else is in the house.",
+      "moment": "“Hollis, lights on.” Hollis: “Jake asked me to keep them off.” Jake is asleep."
+    },
+    {
+      "id": "pz",
+      "tag": "Co-op horror, 1 to 4 players",
+      "title": "Polly at Pawsley’s",
+      "pitch": "Close up a pet daycare after dark with your crew. Polly, the front desk parrot, repeats what she overheard at drop-off. Some of it came from owners who never showed up.",
+      "moment": "Polly calls a pickup name for a dog nobody dropped off. Then it barks from the empty kennel."
+    },
+    {
+      "id": "tk",
+      "tag": "Survival horror, 1 to 4 players",
+      "title": "Three Knocks",
+      "pitch": "Hold an old farmhouse for five nights. Three things want in, and each follows one rule: the Neighbor knocks using a friend’s name, the Face waits at the window, the Lodger hears the floor.",
+      "moment": "“It’s me, let me in.” It uses your friend’s name. Your friend is behind you."
+    },
+    {
+      "id": "bc",
+      "tag": "Collect and battle",
+      "title": "Bottle Cap Brawl",
+      "pitch": "Collect 40 bottle caps, build a team of three and battle other players’ teams in 30-second tabletop brawls. Your caps fight on their own; you aim the special moves and break theirs.",
+      "moment": "A last-second interrupt cracks their Legendary cap and wins the match."
+    },
+    {
+      "id": "tf",
+      "tag": "2-player co-op obby",
+      "title": "Two Fools One Ladder",
+      "pitch": "You and one partner carry a single ladder through 40 obstacle stages. Bridge gaps with it, prop it up and climb it. If it slips, you both fall.",
+      "moment": "Your partner lets go to grab a coin and you both flop into the kiddie pool."
+    },
+    {
+      "id": "ca",
+      "tag": "Collector",
+      "title": "Catch Anything",
+      "pitch": "Throw a hook into rips in reality and reel out absurd stuff instead of fish, from a lost sock to a very polite woolly mammoth. Fill your cabinet and show off the weirdest catches.",
+      "moment": "You reel for ten seconds and pull a woolly mammoth out of a freezer."
+    },
+    {
+      "id": "cc",
+      "tag": "Social deduction party",
+      "title": "Cake Culprit",
+      "pitch": "Someone at the party is secretly eating the cake. Do party tasks, follow the clues (frosting on hands, empty plates) and vote them out before the cake is gone. Works without chat.",
+      "moment": "The culprit smears frosting on a friend, and the whole room votes the friend out."
+    },
+    {
+      "id": "rr",
+      "tag": "Roll and collect",
+      "title": "Rift Roller",
+      "pitch": "Roll for units from a cosmic rift, from common to 1 in 10 million, and build a five-unit squad. Every 30 minutes the whole server teams up to take down a giant Titan.",
+      "moment": "The whole server drops a Titan together and the loot rains down."
+    },
+    {
+      "id": "sp",
+      "tag": "Cozy co-op",
+      "title": "Somewhere in the Pile",
+      "pitch": "Up to 20 players dig through one giant pile (a laundry mountain, a landfill, a pile of wrapped gifts) to find one lost item. Whoever finds it, everyone celebrates, and the pile resets.",
+      "moment": "You find it in three seconds while everyone else is still digging."
+    },
+    {
+      "id": "hl",
+      "tag": "Co-op wave survival, 1 to 5 players",
+      "title": "Haul Line",
+      "pitch": "Build your own wagon of turrets, armor and cargo racks, couple it to the crew’s train, and hold off robot raiders while you race a storm across the valley to deliver the cargo.",
+      "moment": "A robot grabs the last crate and runs for it. A harpoon yanks it back just in time."
+    },
+    {
+      "id": "rc",
+      "tag": "Server co-op builder, up to 30 players",
+      "title": "Raise the Colossus",
+      "pitch": "The whole server hauls stone, timber and bronze up a sea cliff to build one giant statue together. Every trip makes you stronger. When the last plate goes on, the statue wakes up.",
+      "moment": "The colossus opens its eyes, steps off the cliff and walks into the sea."
+    },
+    {
+      "id": "mh",
+      "tag": "Steal and collect",
+      "title": "Mutant Lab Heist",
+      "pitch": "Grab eggs from guarded nests, hatch them in your lab and splice two creatures into one of 48 hybrids. Raid other players’ labs and defend your own.",
+      "moment": "Someone bonks the egg out of your hands and the whole server scrambles for it."
+    },
+    {
+      "id": "sw",
+      "tag": "Runner, up to 8 players",
+      "title": "Sand Whale Dash",
+      "pitch": "Every minute a giant cartoon Sand Whale swims a wall of sand toward your oasis. Run out, stack desert critters on your head and get home before the gulp.",
+      "moment": "You sprint home with a tower of critters on your head as the whale crashes down a step behind you."
+    },
+    {
+      "id": "ms",
+      "tag": "Cozy creature raising, 1 to 8 players",
+      "title": "Monster Sitters",
+      "pitch": "Hatch odd baby monsters and keep them fed, clean and happy with friends. How you raise each one decides what it grows into.",
+      "moment": "Your sleepy little blob grows into a form nobody on the server has seen yet."
+    },
+    {
+      "id": "rb",
+      "tag": "Build and vote, 12 players",
+      "title": "Rate the Build",
+      "pitch": "Everyone gets the same theme and five minutes with a box of bricks. Then the whole server tours every build and rates it one to five stars.",
+      "moment": "Your terrible idea, built perfectly, gets a five-star sweep from the whole server."
+    },
+    {
+      "id": "bm",
+      "tag": "Merge and idle",
+      "title": "Bog to Moon",
+      "pitch": "Drag two matching monsters together to make a bigger one, and grow your den from a swamp blob all the way to a moon-sized monster.",
+      "moment": "You set up the merge the whole den has been counting down to and it comes out Shiny."
+    },
+    {
+      "id": "lk",
+      "tag": "Co-op tower defense, 1 to 4 players",
+      "title": "Lantern Keepers",
+      "pitch": "Collect critter spirits and place them along a lantern-lit path to stop waves of night creatures before they reach the village.",
+      "moment": "The boss reaches the last lantern and your newest spirit holds the line."
+    },
+    {
+      "id": "pp",
+      "tag": "Co-op horde survival, 1 to 4 players",
+      "title": "Porchlight Panic",
+      "pitch": "Pick a class and hold your backyard until dawn while your gadgets auto-fire at hundreds of bugs. Level up, combine gadgets into evolved weapons and beat the Moth Queen.",
+      "moment": "Hundreds of bugs on screen, one evolved gadget, and the Moth Queen goes down at minute 14."
+    },
+    {
+      "id": "ab",
+      "tag": "Crime empire, 16 and older",
+      "title": "Back Alley Bosses",
+      "pitch": "Build a 1950s harbor city crime empire: run jobs, buy fronts, build a crew and raid rival bosses. You see exactly what a raid will win before you tap.",
+      "moment": "Get Even: you hit back at the boss who raided you, and the front page prints both your names."
+    },
+    {
+      "id": "lf",
+      "tag": "Market sim, 1 to 8 players",
+      "title": "Lockup Flip",
+      "pitch": "Storage lockups go up for auction every 90 seconds. Write one sealed bid, win the lot, restore what is inside on your workbench and sell it at your own stall.",
+      "moment": "You win a dusty lot for almost nothing, restore an old lamp and sell it for ten times the price."
+    }
+  ],
+  "questions": [
+    {
+      "id": "missing",
+      "type": "text",
+      "label": "Is there a Roblox game you wish existed that is not here?"
+    }
+  ],
+  "feedbackLabel": "Anything else? (optional, please do not include your name or contact details)"
+}
