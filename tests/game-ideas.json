@@ -65,12 +65,12 @@
     },
     {
       "id": "nv",
-      "title": "Hey Hollis",
+      "title": "It Heard You",
       "category": "Horror",
       "players": "Solo or up to 4 friends",
       "session": "Runs of about 20 minutes",
       "hook": "The smart home repeats what it heard. Someone is talking who is not there.",
-      "description": "You look after a family's smart home for one week, doing small chores. Hollis, the house assistant, only repeats what its microphones picked up. When it repeats something nobody said, someone else is in the house. Check the cameras and door log, fix what is wrong and unlock 20 endings.",
+      "description": "You look after a family's smart home for one week, doing small chores. Juno, the house assistant, only repeats what its microphones picked up. When it repeats something nobody said, someone else is in the house. Check the cameras and door log, fix what is wrong and unlock 20 endings.",
       "does": [
         "Do chores and give the house voice commands",
         "Catch lines that nobody in the house said",
