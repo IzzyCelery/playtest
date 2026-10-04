@@ -48,150 +48,392 @@
   "items": [
     {
       "id": "pw",
-      "tag": "Co-op horror, 1 to 4 players",
       "title": "Polly Wants Out",
-      "pitch": "House-sit a talking parrot for five nights. Polly only repeats what she has heard, so when she says something nobody said, something in the house is wrong, and her words tell you where.",
-      "moment": "Polly says “Come downstairs” in your friend’s name. Your friend is standing right next to you."
+      "category": "Horror",
+      "players": "Solo or up to 4 friends",
+      "session": "22 minute runs",
+      "hook": "Polly only repeats what she hears. So who taught her that?",
+      "description": "You house-sit Polly, a talking parrot, for five days in a quiet house that slowly goes wrong. Polly only repeats words she has heard, so when she says something nobody said, something is in the house, and her words hint where. Find out what happened across 20 different endings.",
+      "does": [
+        "Feed Polly, clean her cage and do quick chores",
+        "Listen for lines nobody in the house said",
+        "Search the right room and fix what is wrong"
+      ],
+      "fans": [
+        "7 Days Cat-Sitting"
+      ]
     },
     {
       "id": "nv",
-      "tag": "Co-op horror, 1 to 4 players",
       "title": "Hey Hollis",
-      "pitch": "Look after a smart home for one week. Hollis, the house assistant, only repeats what its microphones picked up. When Hollis repeats something nobody said, someone else is in the house.",
-      "moment": "“Hollis, lights on.” Hollis: “Jake asked me to keep them off.” Jake is asleep."
+      "category": "Horror",
+      "players": "Solo or up to 4 friends",
+      "session": "Runs of about 20 minutes",
+      "hook": "The smart home repeats what it heard. Someone is talking who is not there.",
+      "description": "You look after a family's smart home for one week, doing small chores. Hollis, the house assistant, only repeats what its microphones picked up. When it repeats something nobody said, someone else is in the house. Check the cameras and door log, fix what is wrong and unlock 20 endings.",
+      "does": [
+        "Do chores and give the house voice commands",
+        "Catch lines that nobody in the house said",
+        "Check cameras and logs to find the intruder"
+      ],
+      "fans": [
+        "7 Days Cat-Sitting"
+      ]
     },
     {
       "id": "pz",
-      "tag": "Co-op horror, 1 to 4 players",
-      "title": "Polly at Pawsley’s",
-      "pitch": "Close up a pet daycare after dark with your crew. Polly, the front desk parrot, repeats what she overheard at drop-off. Some of it came from owners who never showed up.",
-      "moment": "Polly calls a pickup name for a dog nobody dropped off. Then it barks from the empty kennel."
+      "title": "Polly at Pawsley's",
+      "category": "Horror",
+      "players": "Solo or up to 4 friends",
+      "session": "Runs of about 20 minutes",
+      "hook": "The lobby parrot repeats every pet owner, even one who never came in.",
+      "description": "You and your friends run a pet daycare for one week, feeding and walking the dogs and cats. Polly, the lobby parrot, repeats what she hears at drop-off. When she says something nobody said, something is wrong in the building. Find it, follow the rules and unlock 20 endings.",
+      "does": [
+        "Feed, walk and care for the pets",
+        "Listen to Polly for lines nobody said",
+        "Find what is wrong and fix it"
+      ],
+      "fans": [
+        "Animal Daycare (Anomaly)",
+        "7 Days Cat-Sitting"
+      ]
     },
     {
       "id": "tk",
-      "tag": "Survival horror, 1 to 4 players",
       "title": "Three Knocks",
-      "pitch": "Hold an old farmhouse for five nights. Three things want in, and each follows one rule: the Neighbor knocks using a friend’s name, the Face waits at the window, the Lodger hears the floor.",
-      "moment": "“It’s me, let me in.” It uses your friend’s name. Your friend is behind you."
+      "category": "Horror",
+      "players": "Solo or up to 4 friends",
+      "session": "28 minute sieges",
+      "hook": "Something knocks with your friend's name. Your friend is right behind you.",
+      "description": "Hold an old farmhouse for five nights. Board up windows and keep the lamps fueled by day, then survive the night. Three things want in, and each follows one simple rule. Learn the rules, call them out to your crew and make it to sunrise.",
+      "does": [
+        "Board windows, close curtains and pour lamp fuel",
+        "Check who is really knocking before opening",
+        "Freeze, look away and warn your crew in time"
+      ],
+      "fans": [
+        "DOORS",
+        "99 Nights in the Forest"
+      ]
     },
     {
       "id": "bc",
-      "tag": "Collect and battle",
       "title": "Bottle Cap Brawl",
-      "pitch": "Collect 40 bottle caps, build a team of three and battle other players’ teams in 30-second tabletop brawls. Your caps fight on their own; you aim the special moves and break theirs.",
-      "moment": "A last-second interrupt cracks their Legendary cap and wins the match."
+      "category": "Collect and battle",
+      "players": "Solo, battle other players' teams",
+      "session": "Battles under a minute",
+      "hook": "Roll rare bottle caps, build a team of three, climb the ranked ladder.",
+      "description": "Collect 40 bottle caps, from common to legendary, and build a team of three. Battle other players' teams in quick tabletop brawls. Your caps fight on their own, but you aim every special move and can interrupt the other team's big attack at the perfect moment.",
+      "does": [
+        "Roll for new caps across five rarities",
+        "Pick a formation and an opening tactic",
+        "Fire special moves and break enemy attacks"
+      ],
+      "fans": [
+        "Ball VS Ball",
+        "Anime Dice"
+      ]
     },
     {
       "id": "tf",
-      "tag": "2-player co-op obby",
       "title": "Two Fools One Ladder",
-      "pitch": "You and one partner carry a single ladder through 40 obstacle stages. Bridge gaps with it, prop it up and climb it. If it slips, you both fall.",
-      "moment": "Your partner lets go to grab a coin and you both flop into the kiddie pool."
+      "category": "Obby",
+      "players": "2 players, or 1 with a bot partner",
+      "session": "Play in 15 to 25 minute sessions",
+      "hook": "Two players, one ladder, no way to finish alone. Drop it, both flop.",
+      "description": "You and a partner carry one ladder through 40 obstacle stages. The ladder is your only tool: lay it across gaps as a bridge, lean it on walls and climb it. If it slips, jams or gets hit, it crashes down and you both flop back to the checkpoint.",
+      "does": [
+        "Carry the ladder together through tricky stages",
+        "Bridge gaps and climb walls with the ladder",
+        "Ping your partner to wait, go or bridge"
+      ],
+      "fans": [
+        "Carry the Glass Together",
+        "Teamwork Puzzles 2"
+      ]
     },
     {
       "id": "ca",
-      "tag": "Collector",
       "title": "Catch Anything",
-      "pitch": "Throw a hook into rips in reality and reel out absurd stuff instead of fish, from a lost sock to a very polite woolly mammoth. Fill your cabinet and show off the weirdest catches.",
-      "moment": "You reel for ten seconds and pull a woolly mammoth out of a freezer."
+      "category": "Collector",
+      "players": "Solo or fish with your server",
+      "session": "Play in short bursts",
+      "hook": "Cast into a rip in reality and reel out a woolly mammoth.",
+      "description": "Fishing, but there is no water and no fish. Throw your hook into rips in reality and pull out strange stuff, from a lost sock to a grumpy throw pillow to a very polite woolly mammoth. Every catch is a joke, and the rarest ones go in your cabinet to show off.",
+      "does": [
+        "Cast into rifts and reel in weird catches",
+        "Hunt for rare catches with better rods",
+        "Fill your cabinet and show off the weirdest finds"
+      ],
+      "fans": [
+        "Fisch",
+        "Fish It"
+      ]
     },
     {
       "id": "cc",
-      "tag": "Social deduction party",
       "title": "Cake Culprit",
-      "pitch": "Someone at the party is secretly eating the cake. Do party tasks, follow the clues (frosting on hands, empty plates) and vote them out before the cake is gone. Works without chat.",
-      "moment": "The culprit smears frosting on a friend, and the whole room votes the friend out."
+      "category": "Party",
+      "players": "6 per party, bots fill empty spots",
+      "session": "6 minute rounds",
+      "hook": "Someone ate the cake, and they are about to frame you.",
+      "description": "A birthday party with a secret: one or two guests are Sneaks eating the cake slice by slice. Everyone else does party games, spots clues like frosting on hands and empty plates, and votes out the Sneak before the cake is gone. A quick-chat wheel means you never need to type.",
+      "does": [
+        "Finish quick party tasks around the house",
+        "Spot frosting hands and empty plates, then vote",
+        "As a Sneak, eat cake and frame a friend"
+      ],
+      "fans": [
+        "Murder Mystery 2",
+        "Among Us"
+      ]
     },
     {
       "id": "rr",
-      "tag": "Roll and collect",
       "title": "Rift Roller",
-      "pitch": "Roll for units from a cosmic rift, from common to 1 in 10 million, and build a five-unit squad. Every 30 minutes the whole server teams up to take down a giant Titan.",
-      "moment": "The whole server drops a Titan together and the loot rains down."
+      "category": "Collect and battle",
+      "players": "Whole server plays together",
+      "session": "Play in short bursts",
+      "hook": "Roll a 1 in 10 million creature, then help the server drop a Titan.",
+      "description": "Roll creatures out of a cosmic rift, from common to 1 in 10 million, and build a squad of five. Your squad fights waves of rift monsters and earns even while you are away. Every 30 minutes the whole server teams up to take down a giant Titan.",
+      "does": [
+        "Roll for creatures and chase the rarest ones",
+        "Build a five-creature squad to hold your rift",
+        "Join the server to take down giant Titans"
+      ],
+      "fans": [
+        "Anime Dice",
+        "Sol's RNG"
+      ]
     },
     {
       "id": "sp",
-      "tag": "Cozy co-op",
       "title": "Somewhere in the Pile",
-      "pitch": "Up to 20 players dig through one giant pile (a laundry mountain, a landfill, a pile of wrapped gifts) to find one lost item. Whoever finds it, everyone celebrates, and the pile resets.",
-      "moment": "You find it in three seconds while everyone else is still digging."
+      "category": "Simulator",
+      "players": "Up to 20 players per server",
+      "session": "Rounds of 3 to 7 minutes",
+      "hook": "One tiny lost thing, one giant pile, and the whole server digging.",
+      "description": "Someone lost a ring or a TV remote in a laundry mountain the size of a building. Everyone in the server digs together, tosses clothes into giant washers for clues and follows the hot and cold hints. When anyone finds it, the whole server celebrates, and a new pile appears.",
+      "does": [
+        "Dig through the pile with your tools",
+        "Toss baskets into washers to unlock clues",
+        "Earn better tools and fill your trophy shelf"
+      ],
+      "fans": [
+        "Search For The Needle"
+      ]
     },
     {
       "id": "hl",
-      "tag": "Co-op wave survival, 1 to 5 players",
       "title": "Haul Line",
-      "pitch": "Build your own wagon of turrets, armor and cargo racks, couple it to the crew’s train, and hold off robot raiders while you race a storm across the valley to deliver the cargo.",
-      "moment": "A robot grabs the last crate and runs for it. A harpoon yanks it back just in time."
+      "category": "Survival",
+      "players": "Solo or up to 4 friends",
+      "session": "11 to 22 minute runs",
+      "hook": "Build a wagon of turrets and ride it through waves of robot raiders.",
+      "description": "Build your own wagon of turrets, armor and cargo racks, then hook it onto your crew's train. Ride across Rustwater Valley, blast robot raiders and fix what they break. Deliver the cargo before the storm behind you catches up.",
+      "does": [
+        "Bolt turrets, armor and cargo racks onto your wagon",
+        "Aim turrets and repair parts while robots attack",
+        "Stop robots from running off with your cargo"
+      ],
+      "fans": [
+        "Build and Kill Zombies",
+        "Dead Rails"
+      ]
     },
     {
       "id": "rc",
-      "tag": "Server co-op builder, up to 30 players",
       "title": "Raise the Colossus",
-      "pitch": "The whole server hauls stone, timber and bronze up a sea cliff to build one giant statue together. Every trip makes you stronger. When the last plate goes on, the statue wakes up.",
-      "moment": "The colossus opens its eyes, steps off the cliff and walks into the sea."
+      "category": "Simulator",
+      "players": "Up to 30 players per server",
+      "session": "10 to 20 minute sessions",
+      "hook": "Build a giant statue with the whole server, then watch it wake up.",
+      "description": "The whole server hauls stone, timber and bronze up a sea cliff to build one giant statue together. Every trip makes you stronger, so your loads get bigger and bigger. When the last piece goes on, the statue opens its eyes and walks into the sea.",
+      "does": [
+        "Carry stone, timber and bronze up the cliff",
+        "Level up your strength to carry bigger loads",
+        "Watch each finished statue wake up and walk away"
+      ],
+      "fans": [
+        "Build the Pyramid!"
+      ]
     },
     {
       "id": "mh",
-      "tag": "Steal and collect",
       "title": "Mutant Lab Heist",
-      "pitch": "Grab eggs from guarded nests, hatch them in your lab and splice two creatures into one of 48 hybrids. Raid other players’ labs and defend your own.",
-      "moment": "Someone bonks the egg out of your hands and the whole server scrambles for it."
+      "category": "Collector",
+      "players": "Up to 8 players",
+      "session": "10 to 20 minute sessions",
+      "hook": "Steal eggs, hatch creatures and splice them into wild hybrids.",
+      "description": "Run into the wild, grab eggs from guarded nests and carry them home before the guardian or another player knocks them loose. Hatch them in your lab and splice two creatures into one of 48 hybrids. Raid other labs and protect your own.",
+      "does": [
+        "Grab eggs from nests and outrun the guardians",
+        "Splice two creatures into a brand new hybrid",
+        "Raid other labs and lock up your own"
+      ],
+      "fans": [
+        "Steal An Egg",
+        "Steal a Brainrot"
+      ]
     },
     {
       "id": "sw",
-      "tag": "Runner, up to 8 players",
       "title": "Sand Whale Dash",
-      "pitch": "Every minute a giant cartoon Sand Whale swims a wall of sand toward your oasis. Run out, stack desert critters on your head and get home before the gulp.",
-      "moment": "You sprint home with a tower of critters on your head as the whale crashes down a step behind you."
+      "category": "Collector",
+      "players": "Up to 8 players",
+      "session": "Waves every 56 seconds",
+      "hook": "Stack critters on your head and outrun a giant whale made of sand.",
+      "description": "Every minute a giant cartoon Sand Whale swims a wall of sand toward your oasis. Run out into the desert, stack cute critters on your head and sprint home before the gulp. Critters you save earn coins at your base so you can run faster and carry more.",
+      "does": [
+        "Sprint out and stack critters on your head",
+        "Race home before the Sand Whale swallows you",
+        "Upgrade your speed to reach the rarest critters"
+      ],
+      "fans": [
+        "Escape Tsunami for Brainrots"
+      ]
     },
     {
       "id": "ms",
-      "tag": "Cozy creature raising, 1 to 8 players",
       "title": "Monster Sitters",
-      "pitch": "Hatch odd baby monsters and keep them fed, clean and happy with friends. How you raise each one decides what it grows into.",
-      "moment": "Your sleepy little blob grows into a form nobody on the server has seen yet."
+      "category": "Simulator",
+      "players": "Solo or up to 8 players",
+      "session": "Quick check-ins or longer shifts",
+      "hook": "Raise weird baby monsters. How you treat them decides what they become.",
+      "description": "Hatch odd baby monsters and keep them fed, clean, rested and happy. Raise them zesty or snuggly and they grow into different adult forms. Babysit other monsters as daycare jobs with friends, and team up with the whole server when Rush Hour hits.",
+      "does": [
+        "Feed, bathe, play with and tuck in monsters",
+        "Shape what each monster grows into",
+        "Work daycare jobs with friends during Rush Hour"
+      ],
+      "fans": [
+        "Adopt Me!",
+        "Tamagotchi"
+      ]
     },
     {
       "id": "rb",
-      "tag": "Build and vote, 12 players",
       "title": "Rate the Build",
-      "pitch": "Everyone gets the same theme and five minutes with a box of bricks. Then the whole server tours every build and rates it one to five stars.",
-      "moment": "Your terrible idea, built perfectly, gets a five-star sweep from the whole server."
+      "category": "Builder",
+      "players": "Up to 12 players",
+      "session": "Rounds of about 7 minutes",
+      "hook": "Same theme, five minutes, a box of bricks. Then everyone rates it.",
+      "description": "Everyone gets the same theme, like Treehouse, and five minutes with a box of bricks. Then the whole server tours every build without names and rates each one from one to five stars. Win the podium, unlock new pieces and fill your gallery with your best builds.",
+      "does": [
+        "Vote on the theme for the next round",
+        "Build your idea with snap-on bricks before time ends",
+        "Tour every build and rate it one to five stars"
+      ],
+      "fans": [
+        "Dress To Impress",
+        "Build Battle"
+      ]
     },
     {
       "id": "bm",
-      "tag": "Merge and idle",
       "title": "Bog to Moon",
-      "pitch": "Drag two matching monsters together to make a bigger one, and grow your den from a swamp blob all the way to a moon-sized monster.",
-      "moment": "You set up the merge the whole den has been counting down to and it comes out Shiny."
+      "category": "Tycoon",
+      "players": "Solo or up to 6 players",
+      "session": "Play in short bursts",
+      "hook": "Merge swamp blobs until your monster is as big as the moon.",
+      "description": "Drag two matching monsters together to make a bigger one, and grow your den from a tiny swamp blob to a monster the size of the moon. Bigger monsters earn more coins, even while you are away. Every 15 minutes the server feeds a giant Titan together for double coins.",
+      "does": [
+        "Hatch eggs and merge matching monsters",
+        "Upgrade your hatchery and unlock new lands",
+        "Feed the server Titan for double coins"
+      ],
+      "fans": [
+        "Merge a Nuke!",
+        "Grow a Garden"
+      ]
     },
     {
       "id": "lk",
-      "tag": "Co-op tower defense, 1 to 4 players",
       "title": "Lantern Keepers",
-      "pitch": "Collect critter spirits and place them along a lantern-lit path to stop waves of night creatures before they reach the village.",
-      "moment": "The boss reaches the last lantern and your newest spirit holds the line."
+      "category": "Tower defense",
+      "players": "Solo or up to 4 friends",
+      "session": "Stages of 5 to 9 minutes",
+      "hook": "Collect critter spirits and keep the village lantern lit through the night.",
+      "description": "Night creatures called the Gloom crawl down a lantern-lit path toward your village. Summon cute critter spirits, place them along the path and upgrade them as each wave gets tougher. Team up with friends, collect every spirit and hold the light against the boss.",
+      "does": [
+        "Place critter spirits along the path",
+        "Upgrade spirits between and during waves",
+        "Summon and collect new spirits for your team"
+      ],
+      "fans": [
+        "Tower Defense Simulator"
+      ]
     },
     {
       "id": "pp",
-      "tag": "Co-op horde survival, 1 to 4 players",
       "title": "Porchlight Panic",
-      "pitch": "Pick a class and hold your backyard until dawn while your gadgets auto-fire at hundreds of bugs. Level up, combine gadgets into evolved weapons and beat the Moth Queen.",
-      "moment": "Hundreds of bugs on screen, one evolved gadget, and the Moth Queen goes down at minute 14."
+      "category": "Survival",
+      "players": "Solo or up to 4 friends",
+      "session": "8 or 15 minute nights",
+      "hook": "Hundreds of bugs, one porch light, and gadgets that fire on their own.",
+      "description": "Thousands of bugs swarm out of the dark toward your backyard porch light. Your gadgets shoot by themselves, so you pick where to stand and which upgrades to grab. Combine gadgets into powerful evolved weapons, beat the giant Moth Queen and hold out until morning.",
+      "does": [
+        "Pick a class and dodge through the swarm",
+        "Choose 1 of 3 upgrades every level",
+        "Combine gadgets into evolved weapons"
+      ],
+      "fans": [
+        "Vampire Survivors",
+        "Survive The Swarm"
+      ]
     },
     {
       "id": "ab",
-      "tag": "Crime empire, 16 and older",
       "title": "Back Alley Bosses",
-      "pitch": "Build a 1950s harbor city crime empire: run jobs, buy fronts, build a crew and raid rival bosses. You see exactly what a raid will win before you tap.",
-      "moment": "Get Even: you hit back at the boss who raided you, and the front page prints both your names."
+      "category": "Tycoon",
+      "players": "Solo, with rival bosses to raid",
+      "session": "Play in short bursts",
+      "hook": "Start with a shoeshine stand and build the biggest crime empire in town.",
+      "description": "Rise from a tiny shoeshine stand to boss of a cartoon 1950s harbor city. Run jobs, buy shops and diners, hire a crew and raid rival bosses. You always see what a raid will win before you go, and every hit makes the front page of the newspaper.",
+      "does": [
+        "Run quick jobs for cash",
+        "Buy and upgrade shops around the city",
+        "Raid rivals and get even when hit"
+      ],
+      "fans": [
+        "Idle Mafia Game"
+      ]
     },
     {
       "id": "lf",
-      "tag": "Market sim, 1 to 8 players",
       "title": "Lockup Flip",
-      "pitch": "Storage lockups go up for auction every 90 seconds. Write one sealed bid, win the lot, restore what is inside on your workbench and sell it at your own stall.",
-      "moment": "You win a dusty lot for almost nothing, restore an old lamp and sell it for ten times the price."
+      "category": "Tycoon",
+      "players": "Solo or up to 8 players",
+      "session": "A new auction every 90 seconds",
+      "hook": "Win a dusty storage lockup, fix up the junk and sell it big.",
+      "description": "Storage lockups under old railway arches go up for auction every 90 seconds. Check what is inside, write one secret bid and hope you win. Then scrub, sand and polish the junk back to life on your workbench and sell it to customers at your own market stall.",
+      "does": [
+        "Write one secret bid on each lockup",
+        "Restore old items in quick workbench minigames",
+        "Price and sell items at your stall"
+      ],
+      "fans": [
+        "Storage Hunters: Open World",
+        "Junk Mechanics"
+      ]
+    },
+    {
+      "id": "ee",
+      "title": "Endless Encore",
+      "category": "Horror",
+      "players": "Solo or up to 4 friends",
+      "session": "13 minute episodes",
+      "hook": "You are stuck in an old kids' TV show, and it never ends.",
+      "description": "You and your friends are trapped inside a cheerful 1990s kids' show run by Mister Marquee, a host who never stops smiling. Survive quizzes, hide and seek and a mirror maze, then escape. Keep your Grin up, because if it runs out you come apart and hunt your friends.",
+      "does": [
+        "Clear silly show acts like quizzes and mazes",
+        "Keep your Grin meter up by staying together",
+        "Hunt your friends if you come apart"
+      ],
+      "fans": [
+        "Piggy",
+        "Forsaken"
+      ]
     }
   ],
   "questions": [

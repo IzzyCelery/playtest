@@ -16,6 +16,8 @@
   --bg: #0B0D0E; --card: #15181B; --card-2: #1B1F23; --line: #262B30;
   --fg: #E8EBEE; --muted: #9BA2AA; --accent: #86CF48; --accent-ink: #0B0D0E; --accent-soft: rgba(134,207,72,.14);
   --maybe: #E0B04A; --nope: #D96C6C;
+  --horror: #C9A2F2; --horror-bg: rgba(201,162,242,.14); --warm: #F0A365; --warm-bg: rgba(240,163,101,.14);
+  --cool: #7CC7F0; --cool-bg: rgba(124,199,240,.14); --fun: #F2D35E; --fun-bg: rgba(242,211,94,.14);
   --f-body: "Inter Tight", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --f-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
   --f-mark: "Poppins", "Inter Tight", system-ui, sans-serif;
@@ -24,7 +26,9 @@
 @media (prefers-color-scheme: light) { :root {
   --bg: #F6F7F5; --card: #FFFFFF; --card-2: #EEF1EC; --line: #DDE2DA;
   --fg: #15181B; --muted: #5C646C; --accent: #347A25; --accent-ink: #FFFFFF; --accent-soft: rgba(52,122,37,.10);
-  --maybe: #8A6410; --nope: #A63A3A; color-scheme: light; } }
+  --maybe: #8A6410; --nope: #A63A3A;
+  --horror: #6B3FA0; --horror-bg: rgba(107,63,160,.10); --warm: #A3541A; --warm-bg: rgba(163,84,26,.10);
+  --cool: #1F6E99; --cool-bg: rgba(31,110,153,.10); --fun: #8A6A00; --fun-bg: rgba(138,106,0,.12); color-scheme: light; } }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
 body { background: var(--bg); color: var(--fg); font: 16px/1.55 var(--f-body); padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px); }
@@ -57,6 +61,19 @@ h1 { font-size: clamp(32px, 7vw, 48px); line-height: 1.02; margin: 4px 0 0; lett
 .star[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .body { padding: 14px 16px 16px; display: grid; gap: 10px; }
 .body p { margin: 0; }
+.cat { justify-self: start; font: 600 11px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; padding: 6px 9px; border-radius: 999px; background: var(--cat-bg, var(--accent-soft)); color: var(--cat-fg, var(--accent)); }
+.cat[data-cat="horror"] { --cat-bg: var(--horror-bg); --cat-fg: var(--horror); }
+.cat[data-cat="survival"], .cat[data-cat="tower-defense"] { --cat-bg: var(--warm-bg); --cat-fg: var(--warm); }
+.cat[data-cat="collect-and-battle"], .cat[data-cat="collector"] { --cat-bg: var(--cool-bg); --cat-fg: var(--cool); }
+.cat[data-cat="party"], .cat[data-cat="obby"] { --cat-bg: var(--fun-bg); --cat-fg: var(--fun); }
+.hook { margin: 2px 0 0; font-size: 17px; line-height: 1.4; color: var(--fg); font-weight: 500; padding-right: 48px; }
+.facts { display: flex; flex-wrap: wrap; gap: 6px 14px; font: 500 12px/1.4 var(--f-mono); color: var(--muted); margin-top: 4px; }
+.facts span { border: 1px solid var(--line); border-radius: 999px; padding: 4px 9px; }
+.label { font: 600 11px/1.4 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.does { display: grid; gap: 6px; }
+.does ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+.fans { font-size: 15px; color: var(--muted); }
+.fans .label { margin-right: 6px; }
 .moment { border-left: 3px solid var(--accent); padding: 2px 0 2px 10px; color: var(--muted); font-size: 15px; }
 .moment b { color: var(--fg); font-weight: 600; }
 .votes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
@@ -95,6 +112,18 @@ footer { color: var(--muted); font-size: 13px; }
   // Public, insert-only credentials: the database lets anyone submit to an open test and nobody read.
   var SUPABASE_URL = "https://kpjmnsqjzvurwsukbamo.supabase.co";
   var SUPABASE_KEY = "sb_publishable_O2mp9ZC1bpIpClMUhAesow_5VcUs2nU";
+  var CATS = {
+    "Horror": "Scary games, often with friends: hide, run, survive the night.",
+    "Survival": "Stay alive against threats that keep getting harder.",
+    "Collect and battle": "Catch or build a team, then fight with it.",
+    "Collector": "Find, open and complete sets of things.",
+    "Obby": "Obstacle course: jump, climb and dodge your way to the end.",
+    "Party": "Short rounds of silly games with a group.",
+    "Simulator": "Do one thing, earn, upgrade, do it faster.",
+    "Tycoon": "Build a business that earns while you grow it.",
+    "Tower defense": "Place defenders to stop waves of enemies.",
+    "Builder": "Make things and show them off."
+  };
 
   var params = new URLSearchParams(location.search);
   var slug = (params.get("test") || "game-ideas").toLowerCase();
@@ -156,14 +185,35 @@ footer { color: var(--muted); font-size: 13px; }
     items.forEach(function (it) {
       var c = el("article", { "class": "card", id: "c-" + it.id });
       var scr = el("div", { "class": "screen" });
-      scr.appendChild(el("span", { "class": "tag" }, it.tag || ""));
+      if (it.category) scr.appendChild(el("span", { "class": "cat", "data-cat": it.category.toLowerCase().replace(/[^a-z]+/g, "-"), title: CATS[it.category] || "" }, it.category));
+      else scr.appendChild(el("span", { "class": "tag" }, it.tag || ""));
       scr.appendChild(el("h3", null, it.title));
+      if (it.hook) scr.appendChild(el("p", { "class": "hook" }, it.hook));
+      if (it.players || it.session) {
+        var facts = el("div", { "class": "facts" });
+        if (it.players) facts.appendChild(el("span", null, it.players));
+        if (it.session) facts.appendChild(el("span", null, it.session));
+        scr.appendChild(facts);
+      }
       var star = el("button", { "class": "star", type: "button", "aria-pressed": "false", "aria-label": "Star " + it.title + " as the one I would play first" }, "★");
       star.addEventListener("click", function () { state.fav = state.fav === it.id ? "" : it.id; if (state.fav && !state.votes[it.id]) state.votes[it.id] = "y"; save(); });
       scr.appendChild(star); c.appendChild(scr);
       var body = el("div", { "class": "body" });
-      body.appendChild(el("p", null, it.pitch));
-      if (it.moment) { var m = el("p", { "class": "moment" }); m.appendChild(el("b", null, "The moment: ")); m.appendChild(document.createTextNode(it.moment)); body.appendChild(m); }
+      if (it.description || it.pitch) body.appendChild(el("p", null, it.description || it.pitch));
+      if (it.does && it.does.length) {
+        var does = el("div", { "class": "does" });
+        does.appendChild(el("span", { "class": "label" }, "What you do"));
+        var ul = el("ul");
+        it.does.forEach(function (d) { ul.appendChild(el("li", null, d)); });
+        does.appendChild(ul); body.appendChild(does);
+      }
+      if (it.fans && it.fans.length) {
+        var f = el("p", { "class": "fans" });
+        f.appendChild(el("span", { "class": "label" }, "For fans of "));
+        f.appendChild(document.createTextNode(it.fans.join(", ")));
+        body.appendChild(f);
+      }
+      if (it.moment && !it.does) { var m = el("p", { "class": "moment" }); m.appendChild(el("b", null, "The moment: ")); m.appendChild(document.createTextNode(it.moment)); body.appendChild(m); }
       var votes = el("div", { "class": "votes", role: "group", "aria-label": "Would you play " + it.title + "?" });
       [["y", "Would play"], ["m", "Maybe"], ["n", "Nope"]].forEach(function (v) {
         var b = el("button", { "class": "vote", type: "button", "data-v": v[0], "aria-pressed": "false" }, v[1]);
