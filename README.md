@@ -4,7 +4,7 @@ Anonymous player feedback for Celery Games: concept votes before we build, and f
 launched games. One static page (`index.html`, served by GitHub Pages) reads a test file from `tests/` and saves
 answers to a Supabase database (`celery-games-playtest`) that the public can submit to but never read.
 
-**Links:** `https://celery-gaming.github.io/playtest/?test=<slug>`
+**Links:** `https://izzycelery.github.io/playtest/?test=<slug>`
 - Game ideas vote: `?test=game-ideas`
 - Feedback form template for launched games: copy `tests/feedback-template.json` to `tests/<game>-feedback.json`
 
